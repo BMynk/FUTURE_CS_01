@@ -1,0 +1,109 @@
+# Nmap 7.99 scan initiated Tue Jun  9 18:59:50 2026 as: nmap -sV -sC -A -oN nmap_scan.txt testphp.vulnweb.com
+Nmap scan report for testphp.vulnweb.com (44.228.249.3)
+Host is up (0.011s latency).
+rDNS record for 44.228.249.3: ec2-44-228-249-3.us-west-2.compute.amazonaws.com
+Not shown: 995 filtered tcp ports (no-response)
+PORT     STATE  SERVICE        VERSION
+80/tcp   open   http?
+113/tcp  closed ident
+443/tcp  open   https?
+5060/tcp open   sip?
+| fingerprint-strings: 
+|   GetRequest, HTTPOptions: 
+|     HTTP/1.1 403 Forbidden
+|     X-Frame-Options: SAMEORIGIN
+|     X-XSS-Protection: 1; mode=block
+|     X-Content-Type-Options: nosniff
+|     Content-Security-Policy: frame-ancestors 'self'
+|     Content-Type: text/html; charset="utf-8"
+|     Content-Length: 35098
+|     Connection: Close
+|     <!DOCTYPE html>
+|     <html lang="en">
+|     <head>
+|     <meta charset="UTF-8">
+|     <meta http-equiv="X-UA-Compatible" content="IE=8; IE=EDGE">
+|     <meta name="viewport" content="width=device-width, initial-scale=1">
+|     <style type="text/css">
+|     body {
+|     height: 100%;
+|     font-family: Helvetica, Arial, sans-serif;
+|     color: #6a6a6a;
+|     margin: 0;
+|     display: flex;
+|     align-items: center;
+|     justify-content: center;
+|_    input[type=date], input[type=email], input[type=number], input[type=password], input[type=se
+8010/tcp open   ssl/http-proxy FortiGuard Web Filtering
+|_ssl-date: 2026-06-09T17:03:28+00:00; +5s from scanner time.
+| ssl-cert: Subject: commonName=testphp.vulnweb.com
+| Subject Alternative Name: DNS:testphp.vulnweb.com
+| Not valid before: 2026-02-27T18:24:08
+|_Not valid after:  2027-03-31T18:24:08
+|_http-title: Web Filter Block Override
+|_sstp-discover: SSTP is supported.
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port5060-TCP:V=7.99%I=7%D=6/9%Time=6A2846AA%P=i686-pc-windows-windows%r
+SF:(GetRequest,8A18,"HTTP/1\.1\x20403\x20Forbidden\r\nX-Frame-Options:\x20
+SF:SAMEORIGIN\r\nX-XSS-Protection:\x201;\x20mode=block\r\nX-Content-Type-O
+SF:ptions:\x20nosniff\r\nContent-Security-Policy:\x20frame-ancestors\x20's
+SF:elf'\r\nContent-Type:\x20text/html;\x20charset=\"utf-8\"\r\nContent-Len
+SF:gth:\x2035098\r\nConnection:\x20Close\r\n\r\n<!DOCTYPE\x20html>\n<html\
+SF:x20lang=\"en\">\n\x20\x20\x20\x20<head>\n\x20\x20\x20\x20\x20\x20\x20\x
+SF:20<meta\x20charset=\"UTF-8\">\n\x20\x20\x20\x20\x20\x20\x20\x20<meta\x2
+SF:0http-equiv=\"X-UA-Compatible\"\x20content=\"IE=8;\x20IE=EDGE\">\n\x20\
+SF:x20\x20\x20\x20\x20\x20\x20<meta\x20name=\"viewport\"\x20content=\"widt
+SF:h=device-width,\x20initial-scale=1\">\n\x20\x20\x20\x20\x20\x20\x20\x20
+SF:<style\x20type=\"text/css\">\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\
+SF:x20\x20body\x20{\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\
+SF:x20\x20\x20height:\x20100%;\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x
+SF:20\x20\x20\x20\x20\x20font-family:\x20Helvetica,\x20Arial,\x20sans-seri
+SF:f;\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20col
+SF:or:\x20#6a6a6a;\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x
+SF:20\x20\x20margin:\x200;\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x
+SF:20\x20\x20\x20\x20display:\x20flex;\n\x20\x20\x20\x20\x20\x20\x20\x20\x
+SF:20\x20\x20\x20\x20\x20\x20\x20align-items:\x20center;\n\x20\x20\x20\x20
+SF:\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20justify-content:\x20cen
+SF:ter;\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20}\n\x20\x20\x20\x
+SF:20\x20\x20\x20\x20\x20\x20\x20\x20input\[type=date\],\x20input\[type=em
+SF:ail\],\x20input\[type=number\],\x20input\[type=password\],\x20input\[ty
+SF:pe=se")%r(HTTPOptions,2710,"HTTP/1\.1\x20403\x20Forbidden\r\nX-Frame-Op
+SF:tions:\x20SAMEORIGIN\r\nX-XSS-Protection:\x201;\x20mode=block\r\nX-Cont
+SF:ent-Type-Options:\x20nosniff\r\nContent-Security-Policy:\x20frame-ances
+SF:tors\x20'self'\r\nContent-Type:\x20text/html;\x20charset=\"utf-8\"\r\nC
+SF:ontent-Length:\x2035098\r\nConnection:\x20Close\r\n\r\n<!DOCTYPE\x20htm
+SF:l>\n<html\x20lang=\"en\">\n\x20\x20\x20\x20<head>\n\x20\x20\x20\x20\x20
+SF:\x20\x20\x20<meta\x20charset=\"UTF-8\">\n\x20\x20\x20\x20\x20\x20\x20\x
+SF:20<meta\x20http-equiv=\"X-UA-Compatible\"\x20content=\"IE=8;\x20IE=EDGE
+SF:\">\n\x20\x20\x20\x20\x20\x20\x20\x20<meta\x20name=\"viewport\"\x20cont
+SF:ent=\"width=device-width,\x20initial-scale=1\">\n\x20\x20\x20\x20\x20\x
+SF:20\x20\x20<style\x20type=\"text/css\">\n\x20\x20\x20\x20\x20\x20\x20\x2
+SF:0\x20\x20\x20\x20body\x20{\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x2
+SF:0\x20\x20\x20\x20\x20height:\x20100%;\n\x20\x20\x20\x20\x20\x20\x20\x20
+SF:\x20\x20\x20\x20\x20\x20\x20\x20font-family:\x20Helvetica,\x20Arial,\x2
+SF:0sans-serif;\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\
+SF:x20\x20color:\x20#6a6a6a;\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+SF:\x20\x20\x20\x20\x20margin:\x200;\n\x20\x20\x20\x20\x20\x20\x20\x20\x20
+SF:\x20\x20\x20\x20\x20\x20\x20display:\x20flex;\n\x20\x20\x20\x20\x20\x20
+SF:\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20align-items:\x20center;\n\x20\x
+SF:20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20justify-conte
+SF:nt:\x20center;\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20}\n\x20
+SF:\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20input\[type=date\],\x20inpu
+SF:t\[type=email\],\x20input\[type=number\],\x20input\[type=password\],\x2
+SF:0input\[type=se");
+Device type: general purpose|firewall
+Running (JUST GUESSING): Linux 3.X|4.X (89%), IPFire 2.X (86%)
+OS CPE: cpe:/o:linux:linux_kernel:3.10 cpe:/o:linux:linux_kernel:4 cpe:/o:ipfire:ipfire:2.25
+Aggressive OS guesses: Linux 3.10 (89%), Linux 3.10 - 3.16 (87%), Linux 3.10 - 3.12 (87%), Linux 4.0 - 4.4 (87%), Linux 4.9 (86%), IPFire 2.25 firewall (Linux 4.14) (86%)
+No exact OS matches for host (test conditions non-ideal).
+Network Distance: 1 hop
+
+Host script results:
+|_clock-skew: 4s
+
+TRACEROUTE (using port 113/tcp)
+HOP RTT     ADDRESS
+1   6.00 ms ec2-44-228-249-3.us-west-2.compute.amazonaws.com (44.228.249.3)
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Tue Jun  9 19:03:45 2026 -- 1 IP address (1 host up) scanned in 236.21 seconds
